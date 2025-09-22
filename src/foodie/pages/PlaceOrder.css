@@ -1,9 +1,10 @@
-/* .place-order {
+.place-order {
     display: flex;
     align-items: start;
     justify-content: space-between;
     gap: 50px;
     margin-top: 100px;
+    padding: 0 50px;
   }
   .place-order-left {
     width: 100%;
@@ -13,14 +14,21 @@
     font-size: 30px;
     font-weight: 600;
     margin-bottom: 50px;
+    color: orangered;
   }
   .place-order-left input {
     margin-bottom: 15px;
     width: 100%;
-    padding: 10px;
-    border: 1 px solid #c5c5c5;
+    padding: 12px;
+    border: 1px solid #c5c5c5;
     border-radius: 4px;
     outline-color: tomato;
+    font-size: 14px;
+  }
+  
+  .place-order-left input:focus {
+    border-color: orangered;
+    box-shadow: 0 0 5px rgba(255, 69, 0, 0.3);
   }
   
   .place-order-left .multi-fields {
@@ -32,6 +40,73 @@
     width: 100%;
     max-width: max(40%, 500px);
   }
-  .place-order .cart-total button {
+
+  /* Payment Button Styles */
+  .payment-button {
     margin-top: 30px;
-  } */
+    width: 100%;
+    padding: 15px;
+    background-color: orangered;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .payment-button:hover:not(.disabled) {
+    background-color: #ff4500;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 69, 0, 0.3);
+  }
+
+  .payment-button.disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .payment-button.disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Validation Message Styles */
+  .validation-message {
+    color: #ff4444;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 0;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* Required field indicator */
+  .place-order-left input[required] {
+    position: relative;
+  }
+
+  .place-order-left input[required]:invalid {
+    border-color: #ffcccc;
+  }
+
+  .place-order-left input[required]:valid {
+    border-color: #ccffcc;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 750px) {
+    .place-order {
+      flex-direction: column;
+      margin-top: 80px;
+      padding: 0 20px;
+    }
+    
+    .place-order-left .multi-fields {
+      flex-direction: column;
+      gap: 0;
+    }
+  }

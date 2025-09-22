@@ -1,2 +1,2 @@
 // src/config.js
-export const API_URL = "https://foodie-backend-wqpo.onrender.com/api";
+export const API_URL = process.env.REACT_APP_API_URL || "http://localhost:4000/api";

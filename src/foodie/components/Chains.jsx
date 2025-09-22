@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { API_URL } from '../api';
+import { url } from '../api';
 import { FaRegArrowAltCircleRight, FaRegArrowAltCircleLeft } from "react-icons/fa";
 import { MagnifyingGlass } from 'react-loader-spinner';
 import { Link } from 'react-router-dom';
@@ -12,7 +12,7 @@ const Chains = () => {
 
     const vendorFirmHandler = async () => {
         try {
-            const response = await fetch(`${API_URL}/vendor/all-vendors?order=desc`);
+            const response = await fetch(`${url}/api/vendor/all-vendors?order=desc`);
             const newData = await response.json();
             setVendorData(newData);
             console.log("Fetched vendor data: ", newData);
@@ -75,7 +75,7 @@ const Chains = () => {
                 {vendorData.vendors && vendorData.vendors.map((vendor) => (
                     <div key={vendor._id} className="vendorBox">
                         {vendor.firm.map((item) => {
-                            const imageUrl = item.image ? `${API_URL}/uploads/${item.image}` : FoodieLogo;
+                            const imageUrl = item.image ? `${url}/uploads/${item.image}` : FoodieLogo;
                             console.log("Image URL: ", imageUrl);
                             return (
                                 <div key={item._id}>
